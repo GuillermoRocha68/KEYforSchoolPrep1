@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mr. Rocha’s English Class: KEY For School Preparation 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        futuric: {
+                            dark: '#0f172a',    // Slate 900
+                            primary: '#38bdf8', // Sky 400
+                            secondary: '#818cf8', // Indigo 400
+                            accent: '#2dd4bf',  // Teal 400
+                            panel: '#1e293b',   // Slate 800
+                            text: '#f8fafc',    // Slate 50
+                            wrong: '#f43f5e',   // Rose 500
+                            correct: '#10b981'  // Emerald 500
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+                radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+                radial-gradient(at 100% 0%, hsla(339,49%,30%,0.2) 0, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .input-futuric {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .input-futuric:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-futuric {
+            background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+            border: none;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-futuric:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+        }
+        
+        .btn-futuric:disabled {
+            background: #475569;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #818cf8; 
+        }
+
+        select option {
+            background-color: #1e293b;
+            color: white;
+        }
+
+        .status-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            margin-left: 8px;
+            font-weight: bold;
+        }
+        .status-correct { background-color: rgba(16, 185, 129, 0.2); color: #10b981; }
+        .status-wrong { background-color: rgba(244, 63, 94, 0.2); color: #f43f5e; }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans antialiased pb-20">
+
+    <header class="sticky top-0 z-50 glass-panel border-b border-gray-700/50 py-4 mb-8">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-2xl md:text-3xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-futuric-primary to-futuric-secondary text-center tracking-wide">
+                Mr. Rocha’s English Class
+            </h1>
+            <p class="text-center text-gray-400 text-sm mt-1 uppercase tracking-widest">KEY For School Preparation 1</p>
+            
+            <div class="mt-4 h-2 w-full bg-gray-800 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-futuric-primary to-futuric-accent transition-all duration-500 ease-out" style="width: 0%"></div>
+            </div>
+            <div class="text-right text-xs text-gray-400 mt-1" id="progress-text">Setup</div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <section id="section-intro" class="section active glass-panel p-6 md:p-10 rounded-2xl">
+            <h2 class="text-2xl font-display text-futuric-primary mb-6">Student Terminal Initialization</h2>
+            <p class="text-gray-300 mb-8">Welcome. Please verify your identity and current date before proceeding with the assessment modules.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label for="student-name" class="block text-sm font-medium text-gray-400 mb-2 uppercase tracking-wide">Student Name</label>
+                    <input type="text" id="student-name" class="input-futuric w-full rounded-lg px-4 py-3" placeholder="Enter your full name...">
+                </div>
+                <div>
+                    <label for="assessment-date" class="block text-sm font-medium text-gray-400 mb-2 uppercase tracking-wide">Assessment Date</label>
+                    <input type="date" id="assessment-date" class="input-futuric w-full rounded-lg px-4 py-3">
+                </div>
+            </div>
+
+            <div class="mt-10 flex justify-end">
+                <button onclick="nextSection()" class="btn-futuric px-8 py-3 rounded-lg font-bold tracking-wide uppercase text-sm flex items-center gap-2">
+                    Initialize Assessment
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </div>
+        </section>
+
+        <section id="section-act1" class="section glass-panel p-6 md:p-10 rounded-2xl">
+            <div class="flex items-center justify-between mb-6 border-b border-gray-700 pb-4">
+                <h2 class="text-2xl font-display text-futuric-primary">Activity 1: Chronological Logistics</h2>
+                <span class="px-3 py-1 bg-futuric-panel rounded-full text-xs text-gray-300 border border-gray-600">Matching</span>
+            </div>
+            <p class="text-gray-300 mb-6">Match the operational queries (1-10) to the corresponding data responses (a-j).</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Questions -->
+                <div class="space-y-4">
+                    <h3 class="font-bold text-gray-400 uppercase text-sm">Queries</h3>
+                    <div class="space-y-3" id="act1-questions">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <!-- Answers Reference -->
+                <div class="bg-futuric-dark/50 p-4 rounded-xl border border-gray-700 h-fit sticky top-24">
+                    <h3 class="font-bold text-gray-400 uppercase text-sm mb-3">Available Responses</h3>
+                    <ul class="space-y-2 text-sm text-gray-300" id="act1-options">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-700">
+                <button onclick="prevSection()" class="px-6 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white transition-colors text-sm uppercase tracking-wide">Back</button>
+                <button id="check-act1" onclick="checkActivity1()" class="btn-futuric px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wide">Check Answers</button>
+                <button onclick="nextSection()" class="btn-futuric px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wide">Next</button>
+            </div>
+        </section>
+
+        <section id="section-act2" class="section glass-panel p-6 md:p-10 rounded-2xl">
+            <div class="flex items-center justify-between mb-6 border-b border-gray-700 pb-4">
+                <h2 class="text-2xl font-display text-futuric-primary">Activity 2: Audio Surveillance Alpha</h2>
+                <span class="px-3 py-1 bg-futuric-panel rounded-full text-xs text-gray-300 border border-gray-600">Multiple Choice</span>
+            </div>
+            <p class="text-gray-300 mb-4">Analyze the five intercepted audio transmissions. Each plays twice. Select the correct visual data.</p>
+            
+            <div class="bg-futuric-dark/50 p-4 rounded-xl border border-gray-700 flex items-center gap-4 mb-8">
+                <div class="bg-gray-800 p-3 rounded-full text-futuric-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </div>
+                <audio controls class="w-full h-10 rounded-lg outline-none">
+                    <source src="audio1.mp3" type="audio/mpeg">
+                    Your terminal does not support the audio element.
+                </audio>
+            </div>
+
+            <div class="space-y-10" id="act2-container">
+                <!-- Populated by JS to keep HTML clean -->
+            </div>
+
+            <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-700">
+                <button onclick="prevSection()" class="px-6 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white transition-colors text-sm uppercase tracking-wide">Back</button>
+                <button id="check-act2" onclick="checkActivity2()" class="btn-futuric px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wide">Check Answers</button>
+                <button onclick="nextSection()" class="btn-futuric px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wide">Next</button>
+            </div>
+        </section>
+
+        <section id="section-act3" class="section glass-panel p-6 md:p-10 rounded-2xl">
+            <div class="flex items-center justify-between mb-6 border-b border-gray-700 pb-4">
+                <h2 class="text-2xl font-display text-futuric-primary">Activity 3: Location Identification</h2>
+                <span class="px-3 py-1 bg-futuric-panel rounded-full text-xs text-gray-300 border border-gray-600">Fill in the Blanks</span>
+            </div>
+            <p class="text-gray-300 mb-6">Allocate the correct facility designation to the context provided.</p>
+
+            <div class="flex flex-wrap gap-2 justify-center mb-8 bg-futuric-dark/50 p-4 rounded-xl border border-gray-700" id="act3-wordbank">
+                <!-- Words populated by JS -->
+            </div>
+
+            <div class="space-y-6" id="act3-questions">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-700">
+                <button onclick="prevSection()" class="px-6 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white transition-colors text-sm uppercase tracking-wide">Back</button>
+                <button id="check-act3" onclick="checkActivity3()" class="btn-futuric px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wide">Check Answers</button>
+                <button onclick="nextSection()" class="btn-futuric px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wide">Next</button>
+            </div>
+        </section>
+
+        <section id="section-act4" class="section glass-panel p-6 md:p-10 rounded-2xl">
+            <div class="flex items-center justify-between mb-6 border-b border-gray-700 pb-4">
+                <h2 class="text-2xl font-display text-futuric-primary">Activity 4: Numeric Logic</h2>
+                <span class="px-3 py-1 bg-futuric-panel rounded-full text-xs text-gray-300 border border-gray-600">Fill in the Blanks</span>
+            </div>
+            <p class="text-gray-300 mb-6">Complete the logical statements using the numerical values provided.</p>
+
+            <div class="flex flex-wrap gap-2 justify-center mb-8 bg-futuric-dark/50 p-4 rounded-xl border border-gray-700" id="act4-wordbank">
+                <!-- Words populated by JS -->
+            </div>
+
+            <div class="space-y-6" id="act4-questions">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-700">
+                <button onclick="prevSection()" class="px-6 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white transition-colors text-sm uppercase tracking-wide">Back</button>
+                <button id="check-act4" onclick="checkActivity4()" class="btn-futuric px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wide">Check Answers</button>
+                <button onclick="nextSection()" class="btn-futuric px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wide">Next</button>
+            </div>
+        </section>
+
+        <section id="section-act5" class="section glass-panel p-6 md:p-10 rounded-2xl">
+            <div class="flex items-center justify-between mb-6 border-b border-gray-700 pb-4">
+                <h2 class="text-2xl font-display text-futuric-primary">Activity 5: Audio Surveillance Beta</h2>
+                <span class="px-3 py-1 bg-futuric-panel rounded-full text-xs text-gray-300 border border-gray-600">Multiple Choice</span>
+            </div>
+            <p class="text-gray-300 mb-4">Analyze the secondary intercepted audio transmissions. Select the correct visual data.</p>
+            
+            <div class="bg-futuric-dark/50 p-4 rounded-xl border border-gray-700 flex items-center gap-4 mb-8">
+                <div class="bg-gray-800 p-3 rounded-full text-futuric-primary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path></svg>
+                </div>
+                <audio controls class="w-full h-10 rounded-lg outline-none">
+                    <source src="audio2.mp3" type="audio/mpeg">
+                    Your terminal does not support the audio element.
+                </audio>
+            </div>
+
+            <div class="space-y-10" id="act5-container">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-700">
+                <button onclick="prevSection()" class="px-6 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white transition-colors text-sm uppercase tracking-wide">Back</button>
+                <button id="check-act5" onclick="checkActivity5()" class="btn-futuric px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wide">Check Answers</button>
+                <button onclick="nextSection()" class="btn-futuric px-6 py-2 rounded-lg font-bold text-sm uppercase tracking-wide">Next</button>
+            </div>
+        </section>
+
+        <section id="section-act6" class="section glass-panel p-6 md:p-10 rounded-2xl">
+            <div class="flex items-center justify-between mb-6 border-b border-gray-700 pb-4">
+                <h2 class="text-2xl font-display text-futuric-primary">Activity 6: Cognitive Reflection</h2>
+                <span class="px-3 py-1 bg-futuric-panel rounded-full text-xs text-gray-300 border border-gray-600">Open Response</span>
+            </div>
+            <p class="text-gray-300 mb-6">Synthesize your learning. Write a brief report on what you understood from these modules. This section is for qualitative analysis and is not quantitatively graded.</p>
+
+            <textarea id="reflection-text" rows="6" class="input-futuric w-full rounded-lg px-4 py-3 resize-none" placeholder="Begin typing your reflection here..."></textarea>
+
+            <div class="flex justify-between items-center mt-8 pt-6 border-t border-gray-700">
+                <button onclick="prevSection()" class="px-6 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-white transition-colors text-sm uppercase tracking-wide">Back</button>
+                <button id="submit-all" onclick="submitAssessment()" class="btn-futuric px-8 py-3 rounded-lg font-bold text-lg uppercase tracking-wide shadow-[0_0_15px_rgba(56,189,248,0.5)]">Submit Assessment</button>
+            </div>
+        </section>
+
+        <section id="section-results" class="section glass-panel p-6 md:p-10 rounded-2xl">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-futuric-primary to-futuric-accent mb-2">Assessment Complete</h2>
+                <p class="text-gray-400" id="results-student-info">Generating analytics for...</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                <!-- Score Cards -->
+                <div class="bg-futuric-dark/60 p-6 rounded-xl border border-gray-700 flex flex-col items-center justify-center">
+                    <span class="text-gray-400 text-sm uppercase tracking-widest mb-2">Total Score</span>
+                    <span class="text-5xl font-display font-bold text-futuric-primary" id="final-score-pct">0%</span>
+                    <span class="text-gray-500 text-sm mt-2" id="final-score-raw">0 / 0 points</span>
+                </div>
+                
+                <div class="md:col-span-2 bg-futuric-dark/60 p-6 rounded-xl border border-gray-700 h-64">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+            </div>
+
+            <div class="mb-10">
+                <h3 class="text-xl font-display text-futuric-secondary mb-4 border-b border-gray-700 pb-2">Module Breakdown</h3>
+                <div class="space-y-3" id="results-breakdown">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-display text-futuric-accent mb-4 border-b border-gray-700 pb-2">AI-Generated Recommendations</h3>
+                <ul class="space-y-4" id="recommendations-list">
+                    <!-- Populated by JS based on score -->
+                </ul>
+            </div>
+            
+            <div class="mt-10 flex justify-center">
+                <button onclick="window.print()" class="btn-futuric px-8 py-3 rounded-lg font-bold tracking-wide uppercase text-sm flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    Print / Save PDF
+                </button>
+            </div>
+            
+            <!-- Hidden div for printing reflection -->
+            <div id="print-reflection" class="hidden mt-8 p-6 border border-gray-300 rounded text-black bg-white">
+                <h3 class="font-bold text-lg mb-2">Student Reflection:</h3>
+                <p id="print-reflection-text"></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for feedback -->
+    <div id="modal" class="fixed inset-0 z-[100] flex items-center justify-center hidden bg-black/60 backdrop-blur-sm">
+        <div class="glass-panel p-8 rounded-2xl max-w-sm w-full mx-4 text-center transform scale-95 opacity-0 transition-all duration-300" id="modal-content">
+            <div id="modal-icon" class="mx-auto flex items-center justify-center h-16 w-16 rounded-full mb-4"></div>
+            <h3 id="modal-title" class="text-xl font-display font-bold mb-2"></h3>
+            <p id="modal-text" class="text-gray-300 mb-6"></p>
+            <button onclick="closeModal()" class="w-full bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg transition-colors">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const state = {
+            currentSectionIndex: 0,
+            sections: ['intro', 'act1', 'act2', 'act3', 'act4', 'act5', 'act6', 'results'],
+            scores: { act1: 0, act2: 0, act3: 0, act4: 0, act5: 0 },
+            maxScores: { act1: 10, act2: 5, act3: 10, act4: 8, act5: 5 },
+            completed: { act1: false, act2: false, act3: false, act4: false, act5: false }
+        };
+
+        const dataAct1 = [
+            { q: "1. When shall we meet?", a: "b" },
+            { q: "2. What time does the next train leave?", a: "c" },
+            { q: "3. When is your sister's birthday?", a: "g" },
+            { q: "4. What time does the post office open?", a: "a" },
+            { q: "5. When is your doctor's appointment?", a: "f" },
+            { q: "6. How long have you lived in Sydney?", a: "i" },
+            { q: "7. When do you play hockey?", a: "h" },
+            { q: "8. Excuse me, what's the time please?", a: "j" },
+            { q: "9. When did you meet your best friend?", a: "d" },
+            { q: "10. What's your favourite day of the week?", a: "e" }
+        ];
+
+        const optionsAct1 = [
+            { l: "a", text: "At 8:30 am every day." },
+            { l: "b", text: "At 6:15 pm, outside the cinema." },
+            { l: "c", text: "At twenty to eight, on platform three." },
+            { l: "d", text: "In 2009. We were in the same class at school." },
+            { l: "e", text: "Saturday. I love the weekend!" },
+            { l: "f", text: "Next Wednesday at 1:15 pm." },
+            { l: "g", text: "On the 22nd September." },
+            { l: "h", text: "On Tuesdays, in the sports centre." },
+            { l: "i", text: "Since 2014." },
+            { l: "j", text: "It's ten o'clock." }
+        ];
+
+        const dataAct2 = [
+            { q: "1. Where is the post office?", img: "image1.jpg", ans: "B" },
+            { q: "2. What does the man order?", img: "image2.jpg", ans: "A" },
+            { q: "3. How much does the man spend?", img: "image3.jpg", ans: "C" },
+            { q: "4. Where are the girls going today?", img: "image4.jpg", ans: "B" },
+            { q: "5. When is the woman going to the dentist?", img: "image5.jpg", ans: "A" }
+        ];
+
+        const dataAct3Words = ["cinema", "dentist", "hotel", "library", "museum", "restaurant", "sports centre", "theatre", "tourist information centre", "train station"];
+        const dataAct3 = [
+            { q: "1. The paintings were discovered in Italy in 1843.", a: "museum" },
+            { q: "2. Excuse me, what time does the play finish?", a: "theatre" },
+            { q: "3. Can I have a return ticket to Bradford, please?", a: "train station" },
+            { q: "4. You are in room 321, on the third floor. Here is the key. Enjoy your stay.", a: "hotel" },
+            { q: "5. I'll have a chicken salad, please.", a: "restaurant" },
+            { q: "6. Would you like a map of the city?", a: "tourist information centre" },
+            { q: "7. Good morning. I've got an appointment at 4:30.", a: "dentist" },
+            { q: "8. What time does the aerobics class start?", a: "sports centre" },
+            { q: "9. Let's buy tickets for the new James Bond film now!", a: "cinema" },
+            { q: "10. Can I borrow these books, please?", a: "library" }
+        ];
+
+        const dataAct4Words = ["Eight", "fifteen", "seven", "sixty", "twelve", "twenty-six", "two hundred", "thousand"];
+        const dataAct4 = [
+            { q: "1. There are {input} days in a week.", a: "seven" },
+            { q: "2. When it's 11:45, it is also a quarter to {input} .", a: "twelve" },
+            { q: "3. There are a {input} metres in a kilometre.", a: "thousand" },
+            { q: "4. I'm 24 and my sister is 16. She's {input} years younger than me.", a: "eight" },
+            { q: "5. There are {input} seconds in a minute.", a: "sixty" },
+            { q: "6. Paula lives at 16 Brick Lane and her friend lives next door at number {input} .", a: "fifteen" },
+            { q: "7. There are {input} letters in the English alphabet.", a: "twenty-six" },
+            { q: "8. Our house was built in 1793. It's over {input} years old.", a: "two hundred" }
+        ];
+
+        const dataAct5 = [
+            { q: "1. Which bus goes to the supermarket?", img: "image6.jpg", ans: "B" },
+            { q: "2. What time does the shop close?", img: "image7.jpg", ans: "B" },
+            { q: "3. Which T-shirt does the woman buy?", img: "image8.jpg", ans: "B" },
+            { q: "4. What time does the bookshop close on Saturday?", img: "image9.jpg", ans: "A" },
+            { q: "5. What did the man buy?", img: "image10.jpg", ans: "C" }
+        ];
+
+        window.onload = () => {
+            initAct1();
+            initAct2And5('act2', dataAct2);
+            initAct3And4('act3', dataAct3, dataAct3Words, false);
+            initAct4();
+            initAct2And5('act5', dataAct5);
+            updateProgress();
+        };
+
+        function initAct1() {
+            const qContainer = document.getElementById('act1-questions');
+            dataAct1.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center gap-3 bg-futuric-dark/30 p-3 rounded-lg border border-gray-700/50';
+                
+                let selectOptions = `<option value="">--</option>`;
+                optionsAct1.forEach(opt => {
+                    selectOptions += `<option value="${opt.l}">${opt.l}</option>`;
+                });
+
+                div.innerHTML = `
+                    <select id="act1-sel-${index}" class="input-futuric rounded p-2 text-center w-16 appearance-none cursor-pointer">
+                        ${selectOptions}
+                    </select>
+                    <span class="text-gray-200 flex-1">${item.q}</span>
+                    <span id="act1-status-${index}" class="status-icon"></span>
+                `;
+                qContainer.appendChild(div);
+            });
+
+            const optContainer = document.getElementById('act1-options');
+            optionsAct1.forEach(opt => {
+                optContainer.innerHTML += `<li><span class="text-futuric-primary font-bold mr-2">${opt.l})</span> ${opt.text}</li>`;
+            });
+        }
+
+        function initAct2And5(prefix, data) {
+            const container = document.getElementById(`${prefix}-container`);
+            data.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'bg-futuric-dark/30 p-6 rounded-xl border border-gray-700/50';
+                
+                // Placeholder image generator for robustness
+                const phImg = `https://placehold.co/400x150/1e293b/38bdf8?text=Image+for+Q${index+1}`;
+
+                div.innerHTML = `
+                    <div class="flex items-start justify-between mb-4">
+                        <h3 class="text-lg text-gray-200 font-medium">${item.q}</h3>
+                        <span id="${prefix}-status-${index}" class="status-icon"></span>
+                    </div>
+                    <div class="mb-4 rounded-lg overflow-hidden border border-gray-600 bg-gray-800 relative min-h-[150px] flex items-center justify-center p-2">
+                        <span class="absolute text-gray-500 text-xs z-0">A / B / C Visuals</span>
+                        <img src="${item.img}" onerror="this.src='${phImg}'" alt="Question Image" class="w-full h-full max-h-[300px] object-contain relative z-10 opacity-80">
+                    </div>
+                    <div class="flex justify-center gap-[72px]">
+                        ${['A', 'B', 'C'].map(opt => `
+                            <label class="flex items-center cursor-pointer group">
+                                <input type="radio" name="${prefix}-q${index}" value="${opt}" class="hidden peer">
+                                <div class="w-10 h-10 rounded-lg border-2 border-gray-600 flex items-center justify-center text-gray-400 font-bold peer-checked:bg-futuric-primary peer-checked:border-futuric-primary peer-checked:text-white group-hover:border-futuric-primary/50 transition-all">
+                                    ${opt}
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function initAct3And4(prefix, data, words, isInline) {
+            // Setup wordbank
+            const wbContainer = document.getElementById(`${prefix}-wordbank`);
+            if(wbContainer) {
+                words.sort().forEach(word => {
+                    wbContainer.innerHTML += `<span class="px-3 py-1 bg-gray-800 border border-gray-600 rounded-md text-sm text-gray-300 shadow-inner">${word}</span>`;
+                });
+            }
+
+            const qContainer = document.getElementById(`${prefix}-questions`);
+            if(!qContainer) return;
+
+            data.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'flex items-center gap-3 bg-futuric-dark/30 p-4 rounded-lg border border-gray-700/50';
+                
+                let selectOptions = `<option value="">Select answer...</option>`;
+                words.forEach(w => { selectOptions += `<option value="${w.toLowerCase()}">${w}</option>`; });
+
+                const selectHTML = `<select id="${prefix}-sel-${index}" class="input-futuric rounded px-3 py-1 appearance-none cursor-pointer text-sm w-48">${selectOptions}</select>`;
+                
+                if(isInline) {
+                    const textParts = item.q.split('{input}');
+                    div.innerHTML = `
+                        <div class="flex-1 text-gray-200 leading-loose">
+                            ${textParts[0]} ${selectHTML} ${textParts[1] || ''}
+                        </div>
+                        <span id="${prefix}-status-${index}" class="status-icon"></span>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <div class="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <span class="text-gray-200">${item.q}</span>
+                            ${selectHTML}
+                        </div>
+                        <span id="${prefix}-status-${index}" class="status-icon"></span>
+                    `;
+                }
+                qContainer.appendChild(div);
+            });
+        }
+
+        function initAct4() {
+             initAct3And4('act4', dataAct4, dataAct4Words, true);
+        }
+
+        function updateProgress() {
+            const total = state.sections.length - 1; // exclude results
+            const current = Math.min(state.currentSectionIndex, total);
+            const percent = (current / total) * 100;
+            
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+            
+            let text = "";
+            if (current === 0) text = "Setup";
+            else if (current <= 6) text = `Module ${current} of 6`;
+            else text = "Assessment Complete";
+            
+            document.getElementById('progress-text').innerText = text;
+        }
+
+        function showSection(index) {
+            document.querySelectorAll('.section').forEach((sec, i) => {
+                if (i === index) {
+                    sec.classList.add('active');
+                } else {
+                    sec.classList.remove('active');
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextSection() {
+            // Validation for intro
+            if (state.currentSectionIndex === 0) {
+                const name = document.getElementById('student-name').value;
+                const date = document.getElementById('assessment-date').value;
+                if (!name || !date) {
+                    showModal('Warning', 'Please provide your identity and date before proceeding.', 'warning');
+                    return;
+                }
+            }
+
+            if (state.currentSectionIndex < state.sections.length - 1) {
+                state.currentSectionIndex++;
+                showSection(state.currentSectionIndex);
+                updateProgress();
+            }
+        }
+
+        function prevSection() {
+            if (state.currentSectionIndex > 0) {
+                state.currentSectionIndex--;
+                showSection(state.currentSectionIndex);
+                updateProgress();
+            }
+        }
+
+        function showModal(title, text, type) {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            const icon = document.getElementById('modal-icon');
+            
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = text;
+
+            icon.className = 'mx-auto flex items-center justify-center h-16 w-16 rounded-full mb-4';
+            if (type === 'success') {
+                icon.classList.add('bg-futuric-correct/20', 'text-futuric-correct');
+                icon.innerHTML = '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+            } else if (type === 'warning') {
+                icon.classList.add('bg-yellow-500/20', 'text-yellow-500');
+                icon.innerHTML = '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>';
+            } else {
+                icon.classList.add('bg-futuric-primary/20', 'text-futuric-primary');
+                icon.innerHTML = '<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal');
+            const content = document.getElementById('modal-content');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function disableInputs(selector) {
+            document.querySelectorAll(selector).forEach(el => el.disabled = true);
+        }
+
+        function markAnswer(id, isCorrect) {
+            const el = document.getElementById(id);
+            if (isCorrect) {
+                el.innerHTML = '✓';
+                el.className = 'status-icon status-correct';
+            } else {
+                el.innerHTML = '✗';
+                el.className = 'status-icon status-wrong';
+            }
+        }
+
+        function checkActivity1() {
+            let score = 0;
+            let answered = 0;
+            
+            dataAct1.forEach((item, i) => {
+                const val = document.getElementById(`act1-sel-${i}`).value;
+                if (val) answered++;
+                if (val === item.a) {
+                    score++;
+                    markAnswer(`act1-status-${i}`, true);
+                } else if (val) {
+                    markAnswer(`act1-status-${i}`, false);
+                    // Show correct answer logic (optional, requested by prompt)
+                    document.getElementById(`act1-sel-${i}`).style.color = '#f43f5e';
+                } else {
+                    // Mark empty as wrong
+                    markAnswer(`act1-status-${i}`, false);
+                }
+            });
+
+            state.scores.act1 = score;
+            state.completed.act1 = true;
+            disableInputs('#section-act1 select');
+            
+            const btn = document.getElementById('check-act1');
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.innerText = 'Answers Checked';
+            
+            showModal('Answers Checked', `Score: ${score}/${dataAct1.length}`, 'success');
+        }
+
+        function checkRadioActivity(prefix, data, stateKey) {
+            let score = 0;
+            let answered = 0;
+
+            data.forEach((item, i) => {
+                const radios = document.getElementsByName(`${prefix}-q${i}`);
+                let selected = null;
+                for (let radio of radios) {
+                    if (radio.checked) selected = radio.value;
+                    radio.disabled = true; // disable all once checked
+                }
+
+                if (selected) answered++;
+
+                if (selected === item.ans) {
+                    score++;
+                    markAnswer(`${prefix}-status-${i}`, true);
+                } else if (selected) {
+                    markAnswer(`${prefix}-status-${i}`, false);
+                    // highlight correct answer
+                    for (let radio of radios) {
+                        if (radio.value === item.ans) {
+                            radio.nextElementSibling.style.borderColor = '#10b981';
+                            radio.nextElementSibling.style.color = '#10b981';
+                        }
+                    }
+                } else {
+                    // Mark empty as wrong
+                    markAnswer(`${prefix}-status-${i}`, false);
+                    // Disable even if unselected because we are checking answers
+                    for (let radio of radios) radio.disabled = true;
+                }
+            });
+
+            state.scores[stateKey] = score;
+            state.completed[stateKey] = true;
+            
+            const btn = document.getElementById(`check-${prefix}`);
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.innerText = 'Answers Checked';
+            
+            showModal('Answers Checked', `Score: ${score}/${data.length}`, 'success');
+            return true;
+        }
+
+        function checkActivity2() { checkRadioActivity('act2', dataAct2, 'act2'); }
+        function checkActivity5() { checkRadioActivity('act5', dataAct5, 'act5'); }
+
+        function checkSelectActivity(prefix, data, stateKey) {
+             let score = 0;
+            let answered = 0;
+            
+            data.forEach((item, i) => {
+                const el = document.getElementById(`${prefix}-sel-${i}`);
+                const val = el.value.toLowerCase().trim();
+                const correctAns = item.a.toLowerCase();
+                
+                if (val) answered++;
+
+                // Special handling for hyphenated words or spacing differences if user could type, 
+                // but here we use select so it's exact match
+                if (val === correctAns || (val === 'twenty-six' && correctAns === 'twenty six')) {
+                    score++;
+                    markAnswer(`${prefix}-status-${i}`, true);
+                } else if (val) {
+                    markAnswer(`${prefix}-status-${i}`, false);
+                    el.style.color = '#f43f5e';
+                    // Optional: show correct answer next to it
+                    const span = document.createElement('span');
+                    span.className = 'text-xs text-futuric-correct ml-2 block mt-1';
+                    span.innerText = `Correct: ${item.a}`;
+                    el.parentNode.appendChild(span);
+                } else {
+                    // Mark empty as wrong
+                    markAnswer(`${prefix}-status-${i}`, false);
+                }
+            });
+
+            state.scores[stateKey] = score;
+            state.completed[stateKey] = true;
+            disableInputs(`#section-${prefix} select`);
+            
+            const btn = document.getElementById(`check-${prefix}`);
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            btn.innerText = 'Answers Checked';
+            
+            showModal('Answers Checked', `Score: ${score}/${data.length}`, 'success');
+            return true;
+        }
+
+        function checkActivity3() { checkSelectActivity('act3', dataAct3, 'act3'); }
+        // Activity 4 answer key specifies "twenty six" without hyphen, handle internally
+        function checkActivity4() { checkSelectActivity('act4', dataAct4, 'act4'); }
+
+        function submitAssessment() {
+            const name = document.getElementById('student-name').value;
+            const date = document.getElementById('assessment-date').value;
+            document.getElementById('results-student-info').innerText = `Analytics for Agent: ${name} | Date: ${date}`;
+            
+            // Handle reflection for printing
+            const reflection = document.getElementById('reflection-text').value;
+            document.getElementById('print-reflection-text').innerText = reflection || "No reflection provided.";
+
+            generateResults();
+            nextSection(); // Go to results
+        }
+
+        function generateResults() {
+            let totalScore = 0;
+            let totalMax = 0;
+            
+            const breakdown = document.getElementById('results-breakdown');
+            breakdown.innerHTML = '';
+
+            const chartLabels = ['Act 1: Matching', 'Act 2: Audio A', 'Act 3: Vocab', 'Act 4: Numbers', 'Act 5: Audio B'];
+            const chartData = [];
+            const chartMax = [10, 5, 10, 8, 5];
+
+            let i = 0;
+            for (let key in state.scores) {
+                const score = state.scores[key];
+                const max = state.maxScores[key];
+                totalScore += score;
+                totalMax += max;
+                
+                chartData.push(score);
+
+                const pct = Math.round((score/max)*100);
+                let colorClass = pct >= 80 ? 'bg-futuric-correct' : (pct >= 50 ? 'bg-yellow-500' : 'bg-futuric-wrong');
+
+                breakdown.innerHTML += `
+                    <div class="flex items-center justify-between text-sm">
+                        <span class="text-gray-300 w-1/3">${chartLabels[i]}</span>
+                        <div class="w-1/2 bg-gray-800 rounded-full h-2 mx-4">
+                            <div class="${colorClass} h-2 rounded-full" style="width: ${pct}%"></div>
+                        </div>
+                        <span class="text-gray-400 w-12 text-right">${score}/${max}</span>
+                    </div>
+                `;
+                i++;
+            }
+
+            const finalPct = Math.round((totalScore/totalMax)*100);
+            document.getElementById('final-score-pct').innerText = `${finalPct}%`;
+            document.getElementById('final-score-raw').innerText = `${totalScore} / ${totalMax} Total Points`;
+
+            renderChart(chartLabels, chartData, chartMax);
+            generateRecommendations(finalPct, state.scores, state.maxScores);
+        }
+
+        function renderChart(labels, data, maxData) {
+            const ctx = document.getElementById('scoreChart').getContext('2d');
+            
+            // Transform data to percentages for a standardized radar/bar chart
+            const pctData = data.map((v, i) => (v / maxData[i]) * 100);
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Module Performance (%)',
+                        data: pctData,
+                        backgroundColor: 'rgba(56, 189, 248, 0.5)',
+                        borderColor: 'rgba(56, 189, 248, 1)',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                            ticks: { color: '#94a3b8' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#94a3b8' }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        }
+
+        function generateRecommendations(overallPct, scores, maxes) {
+            const list = document.getElementById('recommendations-list');
+            list.innerHTML = '';
+            
+            const recs = [];
+
+            // 1. Overall assessment
+            if (overallPct >= 90) recs.push("Outstanding overall performance. You demonstrate a strong grasp of A2 level English concepts.");
+            else if (overallPct >= 70) recs.push("Good operational capacity. Review specific weak points to achieve mastery.");
+            else recs.push("Significant review required. Recommend revisiting basic vocabulary and grammar structures.");
+
+            // 2. Activity 1 specific (Questions/Answers)
+            const pct1 = scores.act1 / maxes.act1;
+            if (pct1 < 0.8) recs.push("Review interrogative pronouns (Wh- questions) and appropriate time/date prepositions (in, on, at).");
+            else recs.push("Excellent matching of situational questions to logical responses.");
+
+            // 3. Activity 2 & 5 specific (Listening)
+            const listenPct = (scores.act2 + scores.act5) / (maxes.act2 + maxes.act5);
+            if (listenPct < 0.7) recs.push("Listening comprehension needs attention. Practice listening for specific information (times, places, prices) in short dialogues.");
+            else recs.push("Strong auditory processing skills. You effectively extract key data from spoken English.");
+
+            // 4. Activity 3 specific (Places vocab)
+            const pct3 = scores.act3 / maxes.act3;
+            if (pct3 < 0.8) recs.push("Expand vocabulary related to city locations and services (e.g., library, tourist center, dentist).");
+            else recs.push("Solid understanding of urban facility vocabulary and contextual usage.");
+
+            // 5. Activity 4 specific (Numbers)
+            const pct4 = scores.act4 / maxes.act4;
+            if (pct4 < 0.8) recs.push("Practice spelling and conceptualizing numbers, especially hundreds and thousands, within sentences.");
+            else recs.push("Numerical logic and spelling are accurate.");
+
+            // 6. Test taking strategy
+            recs.push("Strategy: Always read all options before selecting an answer, especially in multiple-choice formats.");
+
+            // 7. General English habit
+            recs.push("Habit: Incorporate 15 minutes of daily English listening practice using podcasts or video materials.");
+
+            // 8. Next steps
+            recs.push("Next Step: Prepare for 'KEY For School Preparation 2' by reviewing comparative adjectives and past tense verbs.");
+
+            // Render the 8 recommendations
+            recs.forEach((rec, index) => {
+                list.innerHTML += `
+                    <li class="flex items-start gap-3 bg-gray-800/50 p-3 rounded-lg border border-gray-700">
+                        <span class="flex-shrink-0 w-6 h-6 rounded bg-futuric-dark text-futuric-accent flex items-center justify-center font-display text-sm font-bold border border-futuric-accent/30">${index + 1}</span>
+                        <span class="text-sm text-gray-300">${rec}</span>
+                    </li>
+                `;
+            });
+        }
+    </script>
+    
+    <!-- Print specific styles -->
+    <style>
+        @media print {
+            body { 
+                background: white; 
+                color: black;
+                background-image: none;
+            }
+            .glass-panel {
+                background: white;
+                border: 1px solid #ccc;
+                box-shadow: none;
+                backdrop-filter: none;
+            }
+            header, button, #progress-bar, #progress-text {
+                display: none !important;
+            }
+            #section-results {
+                display: block !important;
+                padding: 0;
+                border: none;
+            }
+            #print-reflection {
+                display: block !important;
+            }
+            canvas {
+                max-height: 200px;
+            }
+            .text-futuric-primary, .text-futuric-secondary, .text-futuric-accent {
+                color: #000;
+                -webkit-text-fill-color: #000;
+            }
+            .bg-futuric-dark, .bg-gray-800 {
+                background: #f0f0f0;
+            }
+        }
+    </style>
+</body>
+</html>
